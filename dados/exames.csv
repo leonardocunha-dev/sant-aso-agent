@@ -1,0 +1,7 @@
+id_exame,paciente,empresa_cliente,clinica,cidade,data_exame,tipo_exame,complementares
+101,Carlos Mendes,Transportes Alfa,Clinica Vida,Curitiba/PR,2026-12-07 09:00,admissional,nao
+102,Juliana Rocha,Mercado Beta,Saude Mais,Campinas/SP,2026-12-08 14:00,periodico,sim
+103,Rafael Souza,Transportes Alfa,Clinica Vida,Curitiba/PR,2026-12-05 08:30,demissional,sim
+104,Patricia Lima,Industria Gama,MedTrab Norte,Manaus/AM,2026-12-08 08:00,admissional,nao
+105,Bruno Alves,Mercado Beta,Saude Mais,Campinas/SP,2026-12-08 16:00,admissional,nao
+106,Fernanda Dias,Industria Gama,Ocupar Clinica,Recife/PE,2026-12-06 10:00,periodico,sim
