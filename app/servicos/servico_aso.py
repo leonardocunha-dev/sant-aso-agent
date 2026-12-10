@@ -1,11 +1,9 @@
 from datetime import datetime, timedelta
+
 from app.esquemas import Exame, SituacaoPrazo
 
-def calcular_prazo(
-  exame: Exame,
-  referencia: datetime,
-  nao_compareceu: bool = False
-  ):
+
+def calcular_prazo(exame: Exame, referencia: datetime, nao_compareceu: bool = False):
     # Verifica se o cliente compareceu ao exame.
     if nao_compareceu:
         return None, SituacaoPrazo.NAO_APLICAVEL

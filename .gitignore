@@ -1,16 +1,14 @@
 ﻿# Ambiente virtual
 .venv/
 
-# Arquivos Python
+# Python
 __pycache__/
 *.py[cod]
-
-# Variáveis de ambiente e credenciais
 .env
 .env.*
 !.env.example
 
-# Ferramentas e testes
+# Ferramentas
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
