@@ -67,7 +67,9 @@ sant-aso-agent/
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
-└── README.md
+├── README.md
+├── diario_de_desenvolvimento.md
+└── investigacao_demora_gemini.md
 ```
 
 ### Responsabilidades
@@ -161,64 +163,122 @@ As classificações são utilizadas para organizar o acompanhamento e orientar a
 
 ### Pré-requisitos
 
+Antes de iniciar, é necessário ter instalado:
+
 - Python 3.12 ou superior;
-- Chave de API do Google Gemini;
-- Git.
+- Git;
+- Uma chave de API do Google Gemini.
 
-### Clonar o repositório
+### 8.1. Clonar o repositório
 
-```bash
-git clone URL_DO_REPOSITORIO
+Abra o terminal e execute:
+
+```powershell
+git clone https://github.com/leonardocunha-dev/sant-aso-agent.git
+```
+
+Entre na pasta do projeto:
+
+```powershell
 cd sant-aso-agent
 ```
 
-### Criar ambiente virtual
+### 8.2. Criar o ambiente virtual
 
-Windows PowerShell:
+O projeto utiliza um ambiente virtual Python para manter suas dependências isoladas de outros projetos.
+
+Crie o ambiente virtual:
 
 ```powershell
 python -m venv .venv
+```
+
+### 8.3. Ativar o ambiente virtual
+
+No Windows, utilizando PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### Instalar dependências
+Após a ativação, o terminal deverá apresentar `(.venv)` no início da linha de comando, indicando que o ambiente está ativo.
 
-```powershell
-pip install -r requirements.txt
+**Observação:** se o PowerShell bloquear a execução do comando por política de segurança, uma alternativa é utilizar o Prompt de Comando (CMD):
+
+```cmd
+.venv\Scripts\activate.bat
 ```
 
-### Configurar variáveis de ambiente
+### 8.4. Instalar as dependências
 
-Copie `.env.example` para `.env`:
+Com o ambiente virtual ativo, instale as bibliotecas utilizadas pelo projeto:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 8.5. Configurar a API do Gemini
+
+Na raiz do projeto, crie uma cópia do arquivo de exemplo:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure sua chave de API:
+Abra o arquivo `.env` e informe sua chave de API:
 
 ```env
 GEMINI_API_KEY=sua_chave_aqui
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Nunca publique o arquivo `.env` ou compartilhe sua chave de API.
+A chave pode ser obtida no Google AI Studio.
 
-### Executar a aplicação
+**Importante:** o arquivo `.env` contém informações privadas e não deve ser compartilhado ou enviado ao GitHub.
+
+### 8.6. Iniciar a aplicação
+
+Com o ambiente virtual ativo e as dependências instaladas, execute:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-A API ficará disponível em:
+Se tudo estiver funcionando corretamente, a API ficará disponível em:
 
 `http://127.0.0.1:8000`
 
-### Documentação interativa
+### 8.7. Acessar a documentação da API
 
-Acesse:
+O projeto utiliza a documentação automática do FastAPI.
+
+Com a aplicação em execução, acesse:
 
 `http://127.0.0.1:8000/docs`
+
+Na documentação, localize o endpoint:
+
+**POST /analisar**
+
+Clique em **Try it out** e depois em **Execute** para executar a análise dos exames cadastrados nos arquivos CSV.
+
+### 8.8. Executar os testes automatizados
+
+Em outro terminal, ou após interromper a aplicação, com o ambiente virtual ativo, execute:
+
+```powershell
+python -m pytest -v
+```
+
+Os testes verificam as principais regras de negócio, incluindo prazos de 24 e 72 horas, vencimentos, ausência de respostas e não comparecimento.
+
+### Observações
+
+- Os dados utilizados no protótipo estão armazenados em arquivos CSV na pasta `dados`.
+- A aplicação não utiliza banco de dados.
+- A integração com o Gemini depende de uma chave de API válida, conexão com a internet e disponibilidade do serviço.
+- O ambiente virtual `.venv` é criado localmente e não precisa ser enviado ao repositório.
+- A API deve permanecer em execução enquanto estiver sendo utilizada pelo navegador ou por outra ferramenta de requisições.
 
 ## 9. Endpoint
 
@@ -240,12 +300,6 @@ A resposta contém:
 
 ## 10. Testes automatizados
 
-Para executar os testes:
-
-```powershell
-python -m pytest -v
-```
-
 O projeto possui sete testes automatizados, contemplando:
 
 - Processamento de exames sem resposta;
@@ -256,6 +310,8 @@ O projeto possui sete testes automatizados, contemplando:
 - Prazo vencido;
 - Não comparecimento.
 
+Os testes utilizam simulação da interpretação do Gemini quando necessário, permitindo validar as regras de negócio sem depender de chamadas reais à API externa.
+
 ## 11. Segurança e privacidade
 
 Foram adotadas medidas básicas de proteção:
@@ -264,10 +320,10 @@ Foram adotadas medidas básicas de proteção:
 - Arquivo `.env` excluído do versionamento;
 - Arquivo `.env.example` disponibilizado sem credenciais;
 - Minimização dos dados enviados ao Gemini;
-- Identificadores internos não enviados no prompt;
+- Identificadores internos dos exames não enviados diretamente no prompt;
 - Revisão humana mantida nos resultados.
 
-As mensagens originais das clínicas ainda podem conter informações pessoais. O uso em produção exige avaliação adicional de privacidade, proteção de dados, controles de acesso e tratamento adequado das informações enviadas a serviços externos.
+A mensagem original da clínica é enviada ao Gemini para interpretação e pode conter informações pessoais. Por isso, o uso em produção exige avaliação adicional de privacidade, proteção de dados, controles de acesso e tratamento adequado das informações enviadas a serviços externos.
 
 ## 12. Limitações do protótipo
 
